@@ -14,17 +14,50 @@ Verbinden Sie beide Tabellen über die Stationsnummer. Zeigen Sie zu jeder Ausle
 
 **Soll:** 71 West, 72 West, 73 Sued.
 
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT a.ausleihe_nr, s.name
+FROM ausleihen AS a JOIN materialstationen AS s ON s.station_nr = a.station_nr
+ORDER BY a.ausleihe_nr;
+```
+
+</details>
+
 ### 2. Station ohne Ausleihe finden
 
 Beginnen Sie bei den Stationen. Zeigen Sie mit einem `LEFT JOIN` nur Stationen, zu denen keine Ausleihenummer gefunden wurde.
 
 **Soll:** Nur Nord.
 
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT s.name
+FROM materialstationen AS s LEFT JOIN ausleihen AS a ON a.station_nr = s.station_nr
+WHERE a.ausleihe_nr IS NULL;
+```
+
+</details>
+
 ### 3. Grösste Menge finden
 
 Zeigen Sie Nummer und Stationsname der Ausleihe mit der grössten Stückzahl. Bestimmen Sie die Höchstmenge mit einer Unterabfrage.
 
 **Soll:** 72 West, mit 4 Stück.
+
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT a.ausleihe_nr, s.name, a.stueck
+FROM ausleihen AS a JOIN materialstationen AS s ON s.station_nr = a.station_nr
+WHERE a.stueck = (SELECT MAX(stueck) FROM ausleihen);
+```
+
+</details>
 
 ## JOIN im Unterricht
 
@@ -38,11 +71,36 @@ Starten Sie mit `auftraege`. Verbinden Sie `geraete` über die Gerätenummer mit
 
 **Soll:** 201 Mixer, 202 Radio, 203 Mixer, 204 Lampe, 205 Radio.
 
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT a.id, g.name AS geraet
+FROM auftraege AS a
+INNER JOIN geraete AS g ON a.geraet_id = g.id
+ORDER BY a.id;
+```
+
+</details>
+
 ### 2. Werkstatt ergänzen
 
 Erweitern Sie Ihre Abfrage um einen zweiten `INNER JOIN` mit `werkstaetten`. Zeigen Sie zusätzlich den Werkstattnamen und behalten Sie die bisherige Reihenfolge bei.
 
 **Soll:** 201 und 202 gehören zu Nord; 203, 204 und 205 gehören zu Süd.
+
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT a.id, g.name AS geraet, w.name AS werkstatt
+FROM auftraege AS a
+INNER JOIN geraete AS g ON a.geraet_id = g.id
+INNER JOIN werkstaetten AS w ON a.werkstatt_id = w.id
+ORDER BY a.id;
+```
+
+</details>
 
 ### 3. Offene Aufträge sortieren
 
@@ -50,14 +108,60 @@ Verwenden Sie die Abfrage aus Übung 2. Filtern Sie nach dem Status `offen`. Sor
 
 **Soll:** Nord: 201. Süd: zuerst 205, dann 204.
 
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT a.id, g.name AS geraet, w.name AS werkstatt
+FROM auftraege AS a
+INNER JOIN geraete AS g ON a.geraet_id = g.id
+INNER JOIN werkstaetten AS w ON a.werkstatt_id = w.id
+WHERE a.status = 'offen'
+ORDER BY w.name, a.id DESC;
+```
+
+</details>
+
 ### 4. Werkstätten ohne Auftrag finden
 
 Wechseln Sie die Ausgangstabelle zu `werkstaetten`. Verbinden Sie die Aufträge mit `LEFT JOIN`. Zeigen Sie nur den Namen der Werkstätten, deren zugeordnete Auftragsnummer `NULL` ist.
 
 **Soll:** Nur West hat keinen Auftrag.
 
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT w.name AS werkstatt
+FROM werkstaetten AS w
+LEFT JOIN auftraege AS a ON a.werkstatt_id = w.id
+WHERE a.id IS NULL;
+```
+
+</details>
+
 ### 5. Offene Aufträge pro Werkstatt zählen
 
 Verwenden Sie wieder den `LEFT JOIN` aus Übung 4. Entfernen Sie den NULL-Filter und ergänzen Sie den Statusfilter aus Übung 3 in `ON`, damit alle Werkstätten erhalten bleiben. Gruppieren Sie nach Werkstatt-ID und Name, zählen Sie die Auftragsnummern und sortieren Sie nach Werkstatt-ID. Ergänzen Sie danach `HAVING`, um nur Werkstätten mit mindestens zwei offenen Aufträgen anzuzeigen.
 
 **Soll:** Ohne Gruppenfilter: Nord 1, Süd 2, West 0. Mit Gruppenfilter: nur Süd mit 2.
+
+<details>
+<summary>Lösung</summary>
+
+```sql
+SELECT w.name AS werkstatt, COUNT(a.id) AS anzahl
+FROM werkstaetten AS w
+LEFT JOIN auftraege AS a ON a.werkstatt_id = w.id AND a.status = 'offen'
+GROUP BY w.id, w.name
+ORDER BY w.id;
+
+SELECT w.name AS werkstatt, COUNT(a.id) AS anzahl
+FROM werkstaetten AS w
+LEFT JOIN auftraege AS a ON a.werkstatt_id = w.id AND a.status = 'offen'
+GROUP BY w.id, w.name
+HAVING COUNT(a.id) >= 2
+ORDER BY w.id;
+```
+
+</details>
