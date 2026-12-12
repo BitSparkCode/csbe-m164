@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="790" viewBox="0 0 960 790" role="img" aria-labelledby="title desc">
+  <title id="title">JOIN-Arten</title>
+  <desc id="desc">Sieben Felder vergleichen Treffer und fehlende Treffer zwischen den Tabellen A und B. Gelb markiert die Zeilen, die im Ergebnis erscheinen.</desc>
+  <defs>
+    <rect id="panel" width="456" height="170" rx="10" fill="#fff" stroke="#c9c8ca"/>
+    <circle id="a" cx="51" cy="48" r="39"/>
+    <circle id="b" cx="99" cy="48" r="39"/>
+    <clipPath id="clip-b"><use xlink:href="#b"/></clipPath>
+    <g id="both"><use xlink:href="#a"/><use xlink:href="#b"/></g>
+    <g id="overlap" clip-path="url(#clip-b)"><use xlink:href="#a"/></g>
+    <g id="base"><use xlink:href="#both" fill="#f1f1f1"/></g>
+    <g id="labels">
+      <use xlink:href="#both" fill="none" stroke="#4c494d" stroke-width="2"/>
+      <text x="44" y="55" text-anchor="middle">A</text>
+      <text x="106" y="55" text-anchor="middle">B</text>
+    </g>
+    <g id="select"><text y="0">SELECT … FROM TabelleA A</text></g>
+    <g id="on"><text y="0">ON A.schluessel = B.schluessel</text></g>
+  </defs>
+  <rect width="960" height="790" rx="14" fill="#f4f4f4"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" fill="#19171a">
+    <rect x="18" y="22" width="6" height="29" rx="2" fill="#c7222a"/>
+    <text x="36" y="47" font-size="34" font-weight="bold">JOIN-Arten</text>
+    <rect x="702" y="25" width="24" height="24" rx="4" fill="#ffda49" stroke="#4c494d"/>
+    <text x="737" y="45" font-size="21">Zeilen im Ergebnis</text>
+    <g font-size="21" font-weight="bold">
+      <g transform="translate(18 66)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">INNER JOIN · nur Treffer</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#base"/><use xlink:href="#overlap" fill="#ffda49"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(486 66)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">FULL OUTER JOIN · alle Zeilen</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#both" fill="#ffda49"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(18 248)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">LEFT JOIN · ganz A</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#base"/><use xlink:href="#a" fill="#ffda49"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(486 248)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">RIGHT JOIN · ganz B</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#base"/><use xlink:href="#b" fill="#ffda49"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(18 430)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">LEFT JOIN · A ohne Treffer</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#base"/><use xlink:href="#a" fill="#ffda49"/><use xlink:href="#overlap" fill="#f1f1f1"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(486 430)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">RIGHT JOIN · B ohne Treffer</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#base"/><use xlink:href="#b" fill="#ffda49"/><use xlink:href="#overlap" fill="#f1f1f1"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+      <g transform="translate(18 612)">
+        <use xlink:href="#panel"/>
+        <text x="17" y="30">FULL OUTER JOIN · beide ohne Treffer</text>
+        <g transform="translate(8 55)">
+          <use xlink:href="#both" fill="#ffda49"/><use xlink:href="#overlap" fill="#f1f1f1"/><use xlink:href="#labels"/>
+        </g>
+      </g>
+    </g>
+    <g font-family="Liberation Mono, monospace" font-size="16">
+      <g transform="translate(177 134)">
+        <use xlink:href="#select"/><text y="21">INNER JOIN TabelleB B</text><use xlink:href="#on" y="42"/>
+      </g>
+      <g transform="translate(645 134)">
+        <use xlink:href="#select"/><text y="21">FULL OUTER JOIN TabelleB B</text><use xlink:href="#on" y="42"/>
+        <text y="70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" fill="#a51e24">In MySQL mit UNION</text>
+      </g>
+      <g transform="translate(177 316)">
+        <use xlink:href="#select"/><text y="21">LEFT JOIN TabelleB B</text><use xlink:href="#on" y="42"/>
+      </g>
+      <g transform="translate(645 316)">
+        <use xlink:href="#select"/><text y="21">RIGHT JOIN TabelleB B</text><use xlink:href="#on" y="42"/>
+      </g>
+      <g transform="translate(177 498)">
+        <use xlink:href="#select"/><text y="21">LEFT JOIN TabelleB B</text><use xlink:href="#on" y="42"/><text y="63">WHERE B.schluessel IS NULL</text>
+      </g>
+      <g transform="translate(645 498)">
+        <use xlink:href="#select"/><text y="21">RIGHT JOIN TabelleB B</text><use xlink:href="#on" y="42"/><text y="63">WHERE A.schluessel IS NULL</text>
+      </g>
+      <g transform="translate(177 667)">
+        <use xlink:href="#select"/><text y="20">FULL OUTER JOIN TabelleB B</text><use xlink:href="#on" y="40"/>
+        <text y="60">WHERE A.schluessel IS NULL</text><text y="80">   OR B.schluessel IS NULL</text>
+        <text y="104" font-family="Liberation Sans, Arial, sans-serif" font-size="18" fill="#a51e24">In MySQL mit UNION</text>
+      </g>
+    </g>
+    <g transform="translate(505 651)" font-size="21">
+      <text y="0" font-weight="bold">So lesen Sie die Kreise</text>
+      <text y="33">A: linke Tabelle · B: rechte Tabelle</text>
+      <text y="62">Die Mitte steht für passende Paare.</text>
+      <text y="91">Aussen stehen Zeilen ohne Gegenstück.</text>
+    </g>
+  </g>
+</svg>

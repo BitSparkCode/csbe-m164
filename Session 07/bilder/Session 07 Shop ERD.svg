@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="374" viewBox="0 0 960 374" role="img" aria-labelledby="title desc">
+  <title id="title">Onlineshop: Logisches ER-Diagramm</title>
+  <desc id="desc">Jede Bestellung gehört zu genau einem Kunden und einem Produkt. Kunden und Produkte können null bis viele Bestellungen haben. Ein Kunde kann von keinem oder einem anderen Kunden empfohlen werden und selbst null bis viele Kunden empfehlen.</desc>
+  <rect width="960" height="374" rx="12" fill="#f4f4f4"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" fill="#19171a">
+    <rect x="24" y="27" width="6" height="30" rx="2" fill="#c7222a"/>
+    <text x="43" y="51" font-size="29" font-weight="bold">Onlineshop: Logisches ER-Diagramm</text>
+    <path d="M86 146V96H211V146M274 208H355M605 208H686" fill="none" stroke="#565357" stroke-width="2"/>
+    <text x="149" y="86" text-anchor="middle" font-size="19">empfiehlt</text>
+    <g font-size="18" font-weight="bold">
+      <text x="43" y="135">0..1</text>
+      <text x="223" y="135">0..*</text>
+      <text x="284" y="197">1</text>
+      <text x="312" y="197">0..*</text>
+      <text x="615" y="197">0..*</text>
+      <text x="665" y="197">1</text>
+    </g>
+    <g id="kunden" transform="translate(24 146)">
+      <rect width="250" height="166" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H242Q249 1 249 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">kunden</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="61" y="65">id</text>
+        <text x="61" y="93">name</text>
+        <text x="61" y="121">ort</text>
+        <text x="14" y="149" font-size="15" font-weight="bold">FK</text>
+        <text x="61" y="149">empfohlen_von</text>
+      </g>
+    </g>
+    <g id="bestellungen" transform="translate(355 146)">
+      <rect width="250" height="166" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H242Q249 1 249 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">bestellungen</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="61" y="65">id</text>
+        <text x="14" y="93" font-size="15" font-weight="bold">FK</text>
+        <text x="61" y="93">kunde_id</text>
+        <text x="14" y="121" font-size="15" font-weight="bold">FK</text>
+        <text x="61" y="121">produkt_id</text>
+        <text x="61" y="149">menge</text>
+      </g>
+    </g>
+    <g id="produkte" transform="translate(686 146)">
+      <rect width="250" height="166" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H242Q249 1 249 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">produkte</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="61" y="65">id</text>
+        <text x="61" y="93">name</text>
+        <text x="61" y="121">kategorie</text>
+        <text x="61" y="149">preis</text>
+      </g>
+    </g>
+    <text x="24" y="349" font-size="18">PK: Primärschlüssel · FK: Fremdschlüssel</text>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="630" viewBox="0 0 960 630" role="img" aria-labelledby="title desc">
+  <title id="title">Stadtgarten: Logisches ER-Diagramm</title>
+  <desc id="desc">Sorten und Züchter sind über sorten_zuechter verbunden. Ein Einsatz gehört zu genau einer Sorte und einem Paten. Das Diagramm zeigt Attribute, Primärschlüssel, Fremdschlüssel und Kardinalitäten.</desc>
+  <rect width="960" height="630" rx="12" fill="#f4f4f4"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" fill="#19171a">
+    <rect x="28" y="27" width="6" height="30" rx="2" fill="#c7222a"/>
+    <text x="47" y="51" font-size="29" font-weight="bold">Stadtgarten: Logisches ER-Diagramm</text>
+    <path d="M244 140H348M612 140H716M136 276V358M244 414H348" fill="none" stroke="#565357" stroke-width="2"/>
+    <g font-size="18" font-weight="bold">
+      <text x="255" y="129">1</text>
+      <text x="300" y="129">0..*</text>
+      <text x="623" y="129">0..*</text>
+      <text x="695" y="129">1</text>
+      <text x="148" y="300">1</text>
+      <text x="148" y="346">0..*</text>
+      <text x="255" y="403">0..*</text>
+      <text x="327" y="403">1</text>
+    </g>
+    <g id="sorten" transform="translate(28 82)">
+      <rect width="216" height="194" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H208Q215 1 215 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">sorten</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="76" y="65">sorte_id</text>
+        <text x="76" y="93">sortenname</text>
+        <text x="76" y="121">registercode</text>
+        <text x="76" y="149">registrierjahr</text>
+        <text x="76" y="177">herkunft</text>
+      </g>
+    </g>
+    <g id="sorten_zuechter" transform="translate(348 82)">
+      <rect width="264" height="110" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H256Q263 1 263 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">sorten_zuechter</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK, FK</text>
+        <text x="76" y="65">sorte_id</text>
+        <text x="14" y="93" font-size="15" font-weight="bold">PK, FK</text>
+        <text x="76" y="93">zuechter_id</text>
+      </g>
+    </g>
+    <g id="zuechter" transform="translate(716 82)">
+      <rect width="216" height="166" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H208Q215 1 215 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">zuechter</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="76" y="65">zuechter_id</text>
+        <text x="76" y="93">vorname</text>
+        <text x="76" y="121">nachname</text>
+        <text x="76" y="149">geburtsjahr</text>
+      </g>
+    </g>
+    <g id="einsaetze" transform="translate(28 358)">
+      <rect width="216" height="222" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H208Q215 1 215 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">einsaetze</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="76" y="65">einsatz_id</text>
+        <text x="14" y="93" font-size="15" font-weight="bold">FK</text>
+        <text x="76" y="93">sorte_id</text>
+        <text x="14" y="121" font-size="15" font-weight="bold">FK</text>
+        <text x="76" y="121">pate_id</text>
+        <text x="76" y="149">starttag</text>
+        <text x="76" y="177">abschlusstag</text>
+        <text x="76" y="205">pflegekosten</text>
+      </g>
+    </g>
+    <g id="paten" transform="translate(348 358)">
+      <rect width="264" height="222" rx="8" fill="#fff" stroke="#777477" stroke-width="2"/>
+      <path d="M1 40V8Q1 1 8 1H256Q263 1 263 8V40Z" fill="#ffda49"/>
+      <text x="14" y="27" font-size="22" font-weight="bold">paten</text>
+      <g font-size="19">
+        <text x="14" y="65" font-size="15" font-weight="bold">PK</text>
+        <text x="76" y="65">pate_id</text>
+        <text x="76" y="93">vorname</text>
+        <text x="76" y="121">nachname</text>
+        <text x="76" y="149">kontaktmail</text>
+        <text x="76" y="177">mobil</text>
+        <text x="76" y="205">aktiv_seit</text>
+      </g>
+    </g>
+    <text x="28" y="606" font-size="18">PK: Primärschlüssel · FK: Fremdschlüssel</text>
+  </g>
+</svg>
